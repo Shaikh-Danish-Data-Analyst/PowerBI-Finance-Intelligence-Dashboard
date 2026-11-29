@@ -1,0 +1,103 @@
+Open Power Bi--> Go to Execl File-->Add File--> Financial Sales Sample--> Tranformat Data
+Then I have Remove the Columns which are Contenting Null Values aur Dupleate Values.
+--------------------------------------Modeling-----------------------------------------
+Add Table --> Calendar = CALENDAR(MIN(financials[Date]), MAX(financials[Date])) --->Press Enter
+Add New Columns --> Month Year = FORMAT('Calendar'[Date], "mmm yyyy") -->Press Enter Set Select the Month Year Columns --> Sort by ==> Month Year Sort
+Add New Columns --> Month Year Sort = YEAR('Calendar'[Date]) * 100 + MONTH('Calendar'[Date]) -->Press Enter
+Add New Columns --> Year = YEAR('Calendar'[Date]) -->Press Enter
+-------------------------------------Relationship DataBase----------------------------------
+Now, Create the Relationship between Financial and Calendar
+By Date ==> many to one(*:1)
+-----------------------------------------Add Table------------------------------------------
+Go to New Table--> Measure =  --> Press Enter
+
+Go to New Measure --> Total Sales = SUM(financials[ Sales]) --> Press Enter
+Go to New Measure --> Total Profit = SUM(financials[Profit]) --> Press Enter
+Go to New Measure --> Profit Margin % = DIVIDE([Total Profit],[Total Sales], 0) --> Press Enter
+Go to New Measure --> Units Sold = SUM(financials[Units Sold]) --> Press Enter
+Go to New Measure --> Top Country = 
+			Var _Country = TOPN(1, 
+			VALUES(financials[Country]),[Total Sales], DESC)
+			RETURN
+			CONCATENATEX(_Country, financials[Country]) --> Press Enter
+Go to New Measure --> Top Product = 
+			Var _Product = TOPN(1, 
+			VALUES(financials[Product]),[Total Sales], DESC)
+			RETURN
+			CONCATENATEX(_Product, financials[Product]) --> Press Enter
+-----------------------------------------Textbox----------------------------------------------
+Go to Insert --> Shapes --> 7 Rectangles, Effects [Background, Shadow, Visual Border==>On]
+Go to Insert --> Images --> 7 Image, 
+
+Go to Insert--> Text Box--> FINANCIAL INTELLIGENCE DASHBOARD 
+Go to Insert--> Text Box--> Executive Overview of Sales, Profitability & Performance
+
+Go to Visualization --> Add Slicer --> Value ==> Year, Set-->Slicer Style==>Dropdown, Slicer Header --> [Font, Size, color] 
+Go to Visualization --> Add Slicer --> Value ==> Country, Set-->Slicer Style==>Dropdown, Slicer Header --> [Font, Size, color] 
+Go to Visualization --> Add Slicer --> Value ==> Segment, Set-->Slicer Style==>Dropdown, Slicer Header --> [Font, Size, color] 
+Go to Visualization --> Add Slicer --> Value ==> Product, Set-->Slicer Style==>Dropdown, Slicer Header --> [Font, Size, color] 
+Go to Visualization --> Add Slicer --> Value ==> Discount Band, Set-->Slicer Style==>Dropdown, Slicer Header --> [Font, Size, color] 
+
+Go to Insert--> Add 6 Text Box --> Total Sales, Total Profit, Profit Margin, Units Sold, Top Country, Top Product
+
+Go to Visualization --> Add Card --> Value ==> Total Sales, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align] 
+Go to Visualization --> Add Card --> Value ==> Total Profit, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align] 
+Go to Visualization --> Add Card --> Value ==> Profit Margin %, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align] 
+Go to Visualization --> Add Card --> Value ==> Unit Sold, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align] 
+Go to Visualization --> Add Card --> Value ==> Top Country, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align] 
+Go to Visualization --> Add Card --> Value ==> Top Product, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align] 
+
+Go to Visualization --> Add Area Chart --> X-axis ==> Date, Y-axis ==> Total Sales, Set--> X-axis ==> [Typle=Categorical, Value, title = Off], Y-axis ==> [Value, title = Off], Line ==> [On, Color] Markets ==> [On, Color], Set Filters ==> Year-->Filter Type ==> Top N, Show Item ==> Top, 1, By Value ==> Max of Year
+Go to Visualization --> Add Area Chart --> X-axis ==> Date, Y-axis ==> Total Profit, Set--> X-axis ==> [Typle=Categorical, Value, title = Off], Y-axis ==> [Value, title = Off], Line ==> [On, Color] Markets ==> [On, Color], Set Filters ==> Year-->Filter Type ==> Top N, Show Item ==> Top, 1, By Value ==> Max of Year
+Go to Visualization --> Add Area Chart --> X-axis ==> Date, Y-axis ==> Profit Margin %, Set--> X-axis ==> [Typle=Categorical, Value, title = Off], Y-axis ==> [Value, title = Off], Line ==> [On, Color] Markets ==> [On, Color], Set Filters ==> Year-->Filter Type ==> Top N, Show Item ==> Top, 1, By Value ==> Max of Year
+Go to Visualization --> Add Area Chart --> X-axis ==> Date, Y-axis ==> Units Sold, Set--> X-axis ==> [Typle=Categorical, Value, title = Off], Y-axis ==> [Value, title = Off], Line ==> [On, Color] Markets ==> [On, Color], Set Filters ==> Year-->Filter Type ==> Top N, Show Item ==> Top, 1, By Value ==> Max of Year
+Go to Visualization --> Add Card --> Value ==> Total Sales, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align], Set Filters ==> Country-->Filter Type ==> Top N, Show Item ==> Top, 1, By Value ==> Total Sales
+Go to Visualization --> Add Card --> Value ==> Total Sales, Set--> Card ==>[Border, Divider, Background]-->Off, Card Value --> [Font, Size, color, align], Set Filters ==> Product-->Filter Type ==> Top N, Show Item ==> Top, 1, By Value ==> Total Sales
+
+Go to Visualization --> Add Filled Map --> Location ==> Country, Tooltip ==> Total Sales, Set --> Title ==> Off, Background ==> Off
+Go to Visualization --> Add Table --> Columns ==> Country, Total Sales, Sales % --> Show value in %, Total Sales % --> Show value in %, Column Header ==> [Font, Size, Color], Value ==> [Font, Size, Color], Grid --> Options ==> 4, Cell Elements --> Series ==> % --> Data Bars ==> On[Show Bar Only], Specific Column --> Series ==> % [Header, Total, Value]==> On, Text Color==> white
+Go to Visualization --> Add Donut Chart --> Legend ==> Segment, Value ==> Total Sales, Set --> Title, Background, Border ==> Off,
+Go to Visualization --> Add Clustered Bar Chart --> Y-axis ==> Product, X-axis ==> Total Sales, Set --> Title, Background, Border ==> Off, Set Filters --> Product ==> Filter type ==> Top N, Show Items ==> To, 5, By Vlaue ==> Total Sales.
+Go to Visualization --> Add Line & Clustered Column Chart --> x-axis ==> Month Year, Column Y-axis ==> Total Sales, Line Y-axis ==> Total Profit, Set --> Title, Background, Border ==> Off, Secondary y-axis ==> Min ==> 0, Value ==> ON, Legend ==> On, Line ==> Color, Markers ==> On, Set Filters --> Year ==> Filter type ==> Top N, Show Items ==> Top, 1, By Vlaue ==> Max of Year.
+Go to Visualization --> Add Area Chart --> x-axis ==> Month Year, Column Y-axis ==> Profit Margin %, Set --> Title, Background, Border ==> Off, Set Filters --> Year ==> Filter type ==> Top N, Show Items ==> Top, 1, By Vlaue ==> Max of Year.
+
+
+Add Table --> Financial Flow = DATATABLE(
+    "Stage", STRING, 
+    "Sort Order", INTEGER, 
+    { 
+        {"Gross Sales", 1}, 
+        {"Discount", 2},
+        {"Net Sales", 3}, 
+        {"COGS", 4}, 
+        {"Profit", 5}
+    } )
+Add Measure --> Financial Flow Value = SWITCH( 
+            SELECTEDVALUE('Financial Flow'[Stage]), 
+            "Gross Sales", SUM(financials[Gross Sales]),
+            "Discount", - SUM(financials[Discounts]),
+            "Net Sales", [Total Sales],
+            "COGS", - SUM(financials[COGS]), 
+            "Profit", [Total Profit])
+Go to Visualization --> Add Waterfall Chart --> Category ==> Stage, Y-axis ==> Financial Flow Value
+
+
+
+
+
+
+
+Top 10 Product By Sales
+Sales By Segment
+Financial Flow from Gross Sales to Profit
+Sales by Country
+Sales & Profit Trend (Monthly)
+Profit Margin Trend (%)
+
+https://www.youtube.com/watch?v=u_n8Y-S9J0U
+
+
+
+
+
+
